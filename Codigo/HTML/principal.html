@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+  <link rel="stylesheet" href="../CSS/style1.css">
+  <title>Principal</title>
+</head>
+<body>
+  <script>
+    // Redirección a iniciar sesion.html si no hay sesión
+    if (!localStorage.getItem('sesionIniciada')) {
+      window.location.href = 'iniciar sesion.html';
+    }
+  </script>
+  <header>
+    <div class="head">
+      <div class="logo">
+        <a href="principal.html"><img src="../RECURSOS/logo.png" alt="logo"></a>
+      </div>
+      <div class="navbar">
+        <a href="principal.html" class="navbar-logo"><img src="../RECURSOS/logo.png" alt="logo" style="height:40px;vertical-align:middle;"></a>
+        <div class="navbar-links">
+          <a href="principalforos.html">Únete a la conversación</a>
+          <a href="perfil.html">Perfil</a>
+          <!-- Administrador link removed -->
+          <input type="text" class="busqueda" placeholder="Buscar...">
+        </div>
+      </div>
+    </div>
+  </header>
+  <h1 class='logo'>
+  <img src="../RECURSOS/logo.png" alt="Logo" style="max-width:500px; width:100%; height:auto; display:block; margin: -70px auto 0 auto; position:relative; z-index:10000;">
+  </h1>
+  <input class='planet9' id='pluto' type='radio' name='planet'>
+  <label class='menu pluto' for='pluto'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+  Sedes
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet8' id='neptune' type='radio' name='planet'>
+  <label class='menu neptune' for='neptune'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+  Próximo mundial
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet7' id='uranus' type='radio' name='planet'>
+  <label class='menu uranus' for='uranus'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Grandes Jugadores
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet6' id='saturn' type='radio' name='planet'>
+  <label class='menu saturn' for='saturn'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Partidos polémicos
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet5' id='jupiter' type='radio' name='planet'>
+  <label class='jupiter menu' for='jupiter'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Entrevistas
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet4' id='mars' type='radio' name='planet' checked='checked'>
+  <label class='mars menu' for='mars'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        El mundial
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet3' id='earth' type='radio' name='planet'>
+  <label class='earth menu' for='earth'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Partidos históricos
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet2' id='venus' type='radio' name='planet'>
+  <label class='menu venus' for='venus'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Máximos Ganadores
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <input class='planet1' id='mercury' type='radio' name='planet'>
+  <label class='menu mercury' for='mercury'>
+    <div class='preview'></div>
+    <div class='info'>
+      <h2>
+        <div class='pip'></div>
+        Foros
+      </h2>
+      <h3>Saber más</h3>
+    </div>
+  </label>
+  <div class='solar'>
+    <div class='solar_systm'>
+      <div class='mercury planet'>
+        <div class='mercury planet_description'>
+          <h2>Únete</h2>
+          <h1>FOROS</h1>
+          <p>Únete a la conversación: comparte opiniones, debates y predicciones sobre la Copa del Mundo con otros aficionados.</p>
+          <label for='readMercury'>
+            <a href="foro.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='planet venus'>
+        <div class='planet_description venus'>
+          <h2>Hablemos de</h2>
+          <h1>MÁXIMOS GANADORES</h1>
+          <p>Conoce a las selecciones que han conquistado la gloria mundial y sus impresionantes récords en la Copa del Mundo.</p>
+          <label for='readVenus'>
+            <a href="maximos-ganadores.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='earth planet'>
+        
+        <div class='m trajectory'></div>
+        <div class='earth planet_description'>
+          <h2>Hablemos de</h2>
+          <h1>PARTIDOS HISTÓRICOS</h1>
+          <p>Revive los encuentros que hicieron historia en la Copa del Mundo y marcaron generaciones de aficionados.</p>
+          <label for='readEarth'>
+            <a href="partidos-historicos.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='mars planet'>
+        
+        <div class='d trajectory'></div>
+        
+        <div class='p trajectory'></div>
+        <div class='mars planet_description'>
+          <h2>Hablemos de</h2>
+          <h1>EL MUNDIAL</h1>
+          <p>Descubre todo sobre la pasión del fútbol: historia, equipos, jugadores y los momentos más inolvidables de la Copa del Mundo.</p>
+          <label for='readMars'>
+            <a href="el-mundial.html">
+              Entr
+              <span>a</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='jupiter planet'>
+        
+        <div class='lop trajectory'></div>
+        <div class='eu trajectory'></div>
+        <div class='ga trajectory'></div>
+        <div class='jupiter planet_description'>
+          <h2>Hablemos de</h2>
+          <h1>ENTREVISTAS</h1>
+          <p>Descubre las voces de jugadores, entrenadores y expertos que comparten sus experiencias y secretos del Mundial.</p>
+          <label for='readJupiter'>
+            <a href="entrevistas.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='planet saturn'>
+        
+        <div class='ti trajectory'></div>
+        <div class='di trajectory'></div>
+        <div class='enc trajectory'></div>
+        <div class='planet_description saturn'>
+          <h2>Hablemos de</h2>
+          <h1>PARTIDOS POLÉMICOS</h1>
+          <p>Revive los encuentros más controversiales de la Copa del Mundo, llenos de emoción, disputas y momentos inesperados.</p>
+          <label for='readSaturn'>
+            <a href="partidos-polemicos.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='planet uranus'>
+        
+        <div class='mir trajectory'></div>
+        <div class='ari trajectory'></div>
+        <div class='trajectory umb'></div>
+        <div class='planet_description uranus'>
+          <h2>Hablemos de</h2>
+          <h1>LOS GRANDES JUGADORES</h1>
+          <p>Conoce a los grandes futbolistas que han brillado en los mundiales y dejaron su marca en la historia del fútbol.</p>
+          <label for='readUranus'>
+            <a href="grandes-jugadores.html">
+              ENTR
+              <span>A</span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='neptune planet'>
+        
+        <div class='trajectory tri'></div>
+        <div class='pro trajectory'></div>
+        <div class='ner trajectory'></div>
+        <div class='neptune planet_description'>
+          <h2>Hablemos de</h2>
+          <h1>LOS PAÍSES PARTICIPANTES</h1>
+          <p>Explora los equipos que compiten en la Copa del Mundo y su recorrido hacia la gloria futbolística.</p>
+          <label for='readNeptune'>
+            <a href="paises-participantes.html">
+              ENTR
+              <span>A     </span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'></div>
+      </div>
+    </div>
+    <div class='solar_systm'>
+      <div class='planet pluto'>
+        <div class='planet_description pluto'>
+          <h2>Hablemos de</h2>
+          <h1>LAS SEDES</h1>
+          <p>Conoce las sedes y estadios que albergarán el Mundial 2026 y cómo dejaron su huella en la historia del fútbol.</p>
+          <label for='readPluto'>
+            <a href="sedes.html">
+              ENTR
+              <span>A     </span>
+            </a>
+          </label>
+        </div>
+        <div class='overlay'>               </div>
+      </div>
+    </div>
+  </div>
+</body>
+  </script>
+</html>
+

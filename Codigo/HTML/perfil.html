@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Usuario</title>
+  <style>
+
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #e6f0f2; /* fondo liso */
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0b4a20; /* verde oscuro del login */
+  padding: 15px 20px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.link-seccion {
+  text-decoration: none;
+  color: inherit; /* mantiene el color original */
+}
+
+.link-seccion:hover h2 {
+  text-decoration: underline; /* opcional: resaltar al pasar el mouse */
+  cursor: pointer;
+}
+
+
+.busqueda {
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 180px;
+  transition: 0.3s;
+}
+
+.busqueda:focus {
+  width: 220px; /* se hace un poco más grande al enfocar */
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+.logo-img {
+  height: 40px; /* ajusta el tamaño que quieras */
+  width: auto;
+}
+.logo-main {
+  display: block;
+  margin: 0 auto 20px auto;
+  max-width: 200px; /* tamaño proporcional */
+  height: auto;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* NAV CENTER LINKS */
+.nav-center {
+  display: flex;
+  gap: 20px;
+}
+
+/* CONTAINERS */
+.container {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.container h2 {
+  margin-bottom: 12px;
+  color: #0b4a20; /* verde oscuro */
+  font-size: 22px;
+}
+
+.container p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+/* COMENTARIOS */
+.comentario-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comentario-box textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: none;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.comentario-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Botón subir imagen */
+.icono-img {
+  cursor: pointer;
+  font-size: 20px;
+  color: #0f4a00; /* verde del login */
+}
+
+.icono-img input[type="file"] {
+  display: none;
+}
+
+/* Botón publicar */
+.btn-publicar {
+  background-color: #0f4a00; /* verde principal */
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-publicar:hover {
+  background-color: #0c3700; /* verde más oscuro al hover */
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    padding: 15px;
+  }
+  
+  .nav-center {
+    margin-top: 10px;
+  }
+}
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffffff, #dbeafe); /* blanco → azul claro */
+      color: #1e293b; /* texto oscuro para mejor contraste */
+    }
+
+    header {
+      background: rgba(16, 50, 0, 0.979);
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid rgba(16, 50, 0, 0.979);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.998);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(91, 91, 91, 0.3);
+    }
+
+    h2 {
+      color: rgba(16, 50, 0, 0.979);
+      border-bottom: 1px solid rgba(16, 50, 0, 0.979);
+      padding-bottom: 5px;
+    }
+
+    .profile-section, .posts-section {
+      margin-bottom: 30px;
+    }
+
+    .profile-pic {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .profile-pic img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(41, 41, 41, 0.4);
+      display: block;
+      margin: 0 auto 10px;
+    }
+    
+    /* Ocultar el input file */
+    #cargarFoto {
+      display: none;
+    }
+    
+    /* Botón estilizado */
+    .btn-foto {
+      display: inline-block;
+      background: rgba(16, 50, 0, 0.979);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    
+    .btn-foto:hover {
+      background: rgba(16, 50, 0, 0.979);
+    }
+    
+    
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(240, 240, 240, 0.6); /* verde semitransparente */
+      color: #929292;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.6); /* sombra negra */
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid rgba(181, 181, 181, 0.979);
+      background: rgba(255, 255, 255, 0.75); /* un poco más sólido al enfocar */
+    }
+
+    button {
+      background: rgba(0, 128, 0, 0.8); /* verde más fuerte */
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+    }
+
+    button:hover {
+      background: rgba(0, 150, 0, 0.95);
+    }
+
+    .post {
+      background: rgba(251, 251, 251, 0.6); /* verde semitransparente */
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6); /* sombra negra */
+    }
+
+    .post h3 {
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .interactions {
+      font-size: 14px;
+      margin-top: 10px;
+      color: #aaa;
+    }
+
+    .interactions span {
+      margin-right: 15px;
+    }
+
+    .comment-section {
+      margin-top: 15px;
+    }
+
+    .comment {
+      background: #bebebe;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+  <div class="nav-left">
+     <img src="../RECURSOS/logo.png" alt="Logo de la empresa" class="logo-img" style="height:40px;">
+    </div>
+    <div class="nav-center">
+      <a href="principal.html">Inicio</a>
+      <a href="principalforos.html">Foro</a>
+     <input type="text" class="busqueda" placeholder="Buscar...">
+    </div>
+    <div class="nav-right">
+      <button id="btn-logout" class="btn-foto" title="Cerrar sesión" aria-label="Cerrar sesión">Cerrar sesión</button>
+    </div>
+  </nav>
+
+
+
+  <header>Perfil de Usuario</header>
+
+  <div class="container">
+    <!-- Sección de perfil -->
+    <div class="profile-section">
+      <h2>Datos del Perfil</h2>
+      <div class="profile-pic">
+        <!-- Imagen por defecto -->
+        <img id="fotoPerfil" src="../RECURSOS/iconoperfil.png" alt="Foto de perfil">
+        
+        <!-- Botón estilizado -->
+        <label for="cargarFoto" class="btn-foto">Cambiar foto de perfil</label>
+        <!-- Input para cargar una nueva foto -->
+        <input type="file" id="cargarFoto" accept="image/*" onchange="mostrarFoto(event)">
+      </div>
+      
+      <label for="firstNames">Nombres:</label>
+      <input type="text" id="firstNames" placeholder="Nombres">
+
+      <label for="apellidoP">Apellido Paterno:</label>
+      <input type="text" id="apellidoP" placeholder="Apellido paterno">
+
+      <label for="apellidoM">Apellido Materno:</label>
+      <input type="text" id="apellidoM" placeholder="Apellido materno">
+
+      <label for="username">Nombre de usuario:</label>
+      <input type="text" id="username" placeholder="Usuario">
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" placeholder="correo@ejemplo.com">
+
+      <label for="fechaNacimiento">Fecha de nacimiento:</label>
+      <input type="date" id="fechaNacimiento">
+
+      <label for="paisNacimiento">País de nacimiento:</label>
+      <input type="text" id="paisNacimiento" placeholder="País">
+
+      <label for="nacionalidad">Nacionalidad:</label>
+      <input type="text" id="nacionalidad" placeholder="Nacionalidad">
+
+      <label for="genero">Género:</label>
+      <select id="genero">
+        <option value="">Selecciona</option>
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+        <option value="otro">Otro</option>
+        <option value="prefiero_no_decir">Prefiero no decir</option>
+      </select>
+
+      <label for="role">Rol:</label>
+      <select id="role">
+        <option value="user">Usuario</option>
+        <option value="moderator">Moderador</option>
+        <option value="admin">Administrador</option>
+      </select>
+
+      <label for="bio">Biografía:</label>
+      <textarea id="bio">Hola, soy un apasionado de la tecnología.</textarea>
+
+      <label for="password">Cambiar contraseña:</label>
+      <input type="password" id="password" placeholder="Nueva contraseña (opcional)">
+
+      <button onclick="guardarPerfil()">Guardar cambios</button>
+    </div>
+
+    <!-- Sección de publicaciones -->
+    <div class="posts-section">
+      <h2>Mis Publicaciones</h2>
+
+      <div class="post">
+        <h3>Mi primer post</h3>
+        <p>Este es el contenido de mi primera publicación en la plataforma.</p>
+        <div class="interactions">
+          <span>👍 Likes: <span id="likes1">10</span></span>
+          <span>👁️ Vistas: 200</span>
+        </div>
+        <button onclick="darLike('likes1')">Dar Like</button>
+        <div class="comment-section">
+          <strong>Comentarios:</strong>
+          <div class="comment">Muy buen post 👌</div>
+          <input type="text" id="comment1" placeholder="Escribe un comentario...">
+          <button onclick="agregarComentario('comment1', this)">Comentar</button>
+        </div>
+      </div>
+
+      <div class="post">
+        <h3>Proyecto en curso</h3>
+        <p>Estoy trabajando en un nuevo proyecto de programación web.</p>
+        <div class="interactions">
+          <span>👍 Likes: <span id="likes2">5</span></span>
+          <span>👁️ Vistas: 120</span>
+        </div>
+        <button onclick="darLike('likes2')">Dar Like</button>
+        <div class="comment-section">
+          <strong>Comentarios:</strong>
+          <div class="comment">¡Sigue así!</div>
+          <input type="text" id="comment2" placeholder="Escribe un comentario...">
+          <button onclick="agregarComentario('comment2', this)">Comentar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Cargar datos del usuario actual en el perfil
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (!cu) return;
+          // Foto
+          const fotoElem = document.getElementById('fotoPerfil');
+          if (fotoElem && cu.photo) fotoElem.src = cu.photo;
+          // Nombres y apellidos
+          const firstNames = document.getElementById('firstNames');
+          if (firstNames) firstNames.value = cu.firstNames || cu.nombre || cu.name || '';
+          const apellidoP = document.getElementById('apellidoP');
+          if (apellidoP) apellidoP.value = cu.apellidoP || cu.apellidoP || '';
+          const apellidoM = document.getElementById('apellidoM');
+          if (apellidoM) apellidoM.value = cu.apellidoM || '';
+          // Nombre de usuario
+          const username = document.getElementById('username');
+          if (username) username.value = cu.nombre || cu.name || '';
+          // Email
+          const email = document.getElementById('email');
+          if (email) email.value = cu.email || '';
+          // Fecha y lugar
+          const fechaNacimiento = document.getElementById('fechaNacimiento');
+          if (fechaNacimiento) fechaNacimiento.value = cu.fechaNacimiento || '';
+          const paisNacimiento = document.getElementById('paisNacimiento');
+          if (paisNacimiento) paisNacimiento.value = cu.paisNacimiento || cu.pais || '';
+          const nacionalidad = document.getElementById('nacionalidad');
+          if (nacionalidad) nacionalidad.value = cu.nacionalidad || '';
+          const genero = document.getElementById('genero');
+          if (genero) genero.value = cu.genero || '';
+          const role = document.getElementById('role');
+          if (role) role.value = cu.role || cu.rol || 'user';
+          // Bio
+          const bio = document.getElementById('bio');
+          if (bio) bio.value = cu.bio || '';
+      } catch (err) {
+        console.error('Error cargando currentUser en perfil:', err);
+      }
+    });
+
+    function guardarPerfil() {
+      try {
+        let oldCu = JSON.parse(localStorage.getItem('currentUser') || 'null') || {};
+        let cu = Object.assign({}, oldCu) || {};
+        const firstNamesVal = document.getElementById('firstNames')?.value.trim() || cu.firstNames || cu.nombre || '';
+        const apellidoPVal = document.getElementById('apellidoP')?.value.trim() || cu.apellidoP || '';
+        const apellidoMVal = document.getElementById('apellidoM')?.value.trim() || cu.apellidoM || '';
+        const username = document.getElementById('username')?.value.trim() || cu.nombre || cu.name || '';
+        const email = document.getElementById('email')?.value.trim() || cu.email || '';
+        const fechaNacimientoVal = document.getElementById('fechaNacimiento')?.value || cu.fechaNacimiento || '';
+        const paisNacimientoVal = document.getElementById('paisNacimiento')?.value.trim() || cu.paisNacimiento || cu.pais || '';
+        const nacionalidadVal = document.getElementById('nacionalidad')?.value.trim() || cu.nacionalidad || '';
+        const generoVal = document.getElementById('genero')?.value || cu.genero || '';
+        const roleVal = document.getElementById('role')?.value || cu.role || cu.rol || 'user';
+        const bio = document.getElementById('bio')?.value || cu.bio || '';
+        const passwordVal = document.getElementById('password')?.value || '';
+        const fotoSrc = document.getElementById('fotoPerfil')?.src || cu.photo || '';
+
+        // Actualizar currentUser
+        cu = Object.assign({}, cu, {
+          firstNames: firstNamesVal,
+          nombre: username,
+          name: cu.name || username,
+          apellidoP: apellidoPVal,
+          apellidoM: apellidoMVal,
+          email: email,
+          fechaNacimiento: fechaNacimientoVal,
+          paisNacimiento: paisNacimientoVal,
+          nacionalidad: nacionalidadVal,
+          genero: generoVal,
+          role: roleVal,
+          bio: bio,
+          photo: fotoSrc
+        });
+        if (passwordVal) cu.password = passwordVal; // permitir actualizar la contraseña si se proporciona
+        localStorage.setItem('currentUser', JSON.stringify(cu));
+
+        // Actualizar en app_users_v1 si existe usuario con ese email
+        try {
+          const users = JSON.parse(localStorage.getItem('app_users_v1') || '[]');
+          const oldEmail = (oldCu && oldCu.email) ? String(oldCu.email).toLowerCase() : null;
+          const newEmail = email ? String(email).toLowerCase() : null;
+          // try match by oldEmail first, then by newEmail
+          let idx = -1;
+          if (oldEmail) idx = users.findIndex(u => u.email && String(u.email).toLowerCase() === oldEmail);
+          if (idx === -1 && newEmail) idx = users.findIndex(u => u.email && String(u.email).toLowerCase() === newEmail);
+          if (idx !== -1) {
+            users[idx] = Object.assign({}, users[idx], {
+              nombre: cu.nombre,
+              firstNames: cu.firstNames,
+              name: cu.name,
+              photo: cu.photo,
+              apellidoP: cu.apellidoP || users[idx].apellidoP,
+              apellidoM: cu.apellidoM || users[idx].apellidoM,
+              nacionalidad: cu.nacionalidad || users[idx].nacionalidad,
+              paisNacimiento: cu.paisNacimiento || users[idx].paisNacimiento,
+              fechaNacimiento: cu.fechaNacimiento || users[idx].fechaNacimiento,
+              genero: cu.genero || users[idx].genero,
+              role: cu.role || users[idx].role
+            });
+            if (passwordVal) users[idx].password = passwordVal;
+          } else {
+            // not found -> create a new user entry (merge minimally)
+            const newUser = {
+              name: cu.name || cu.nombre || '',
+              firstNames: cu.firstNames || '',
+              apellidoP: cu.apellidoP || '',
+              apellidoM: cu.apellidoM || '',
+              email: cu.email || '',
+              password: passwordVal || cu.password || '',
+              role: cu.role || 'user',
+              fechaNacimiento: cu.fechaNacimiento || '',
+              paisNacimiento: cu.paisNacimiento || '',
+              nacionalidad: cu.nacionalidad || '',
+              genero: cu.genero || '',
+              photo: cu.photo || null
+            };
+            users.push(newUser);
+          }
+          localStorage.setItem('app_users_v1', JSON.stringify(users));
+          try{ localStorage.setItem('users_updated', Date.now().toString()); }catch(e){}
+          try{ if(typeof BroadcastChannel!=='undefined'){ const bc=new BroadcastChannel('users_channel'); bc.postMessage({type:'users_updated'}); bc.close(); } }catch(e){}
+        } catch (e) {
+          console.warn('No se pudo actualizar app_users_v1:', e);
+        }
+
+        alert('Cambios guardados correctamente');
+      } catch (err) {
+        console.error('Error guardando perfil:', err);
+        alert('Ocurrió un error al guardar el perfil');
+      }
+    }
+
+    function darLike(id) {
+      let likes = document.getElementById(id);
+      likes.textContent = parseInt(likes.textContent) + 1;
+    }
+
+    function agregarComentario(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const commentText = input.value.trim();
+      if(commentText) {
+        const newComment = document.createElement('div');
+        newComment.classList.add('comment');
+        newComment.textContent = commentText;
+        btn.parentNode.insertBefore(newComment, input);
+        input.value = '';
+      }
+    }
+
+    function mostrarFoto(event) {
+      const archivo = event.target.files[0];
+      if (archivo) {
+        const lector = new FileReader();
+        lector.onload = function(e) {
+          const src = e.target.result;
+          const fotoElem = document.getElementById('fotoPerfil');
+          if (fotoElem) fotoElem.src = src;
+          // Persistir en currentUser inmediatamente
+          try {
+            const cu = JSON.parse(localStorage.getItem('currentUser') || 'null') || {};
+            cu.photo = src;
+            localStorage.setItem('currentUser', JSON.stringify(cu));
+            // also update app_users_v1 if present
+            try {
+              const users = JSON.parse(localStorage.getItem('app_users_v1') || '[]');
+              const idx = users.findIndex(u => u.email && cu.email && u.email.toLowerCase() === cu.email.toLowerCase());
+              if (idx !== -1) {
+                users[idx].photo = src;
+                localStorage.setItem('app_users_v1', JSON.stringify(users));
+                try{ localStorage.setItem('users_updated', Date.now().toString()); }catch(e){}
+                try{ if(typeof BroadcastChannel!=='undefined'){ const bc=new BroadcastChannel('users_channel'); bc.postMessage({type:'users_updated'}); bc.close(); } }catch(e){}
+              }
+            } catch(e) { }
+          } catch (err) { console.warn('No se pudo persistir foto en currentUser', err); }
+        };
+        lector.readAsDataURL(archivo);
+      }
+    }
+    // Listen for cross-tab updates so profile reflects changes made elsewhere
+    window.addEventListener('storage', function(e){
+      try {
+        if (!e.key) return;
+        if (e.key === 'currentUser' || e.key === 'app_users_v1' || e.key === 'users_updated') {
+          // reload the profile form from localStorage
+          try {
+            const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!cu) return;
+            const fotoElem = document.getElementById('fotoPerfil'); if (fotoElem) fotoElem.src = cu.photo || '../RECURSOS/iconoperfil.png';
+            const firstNames = document.getElementById('firstNames'); if (firstNames) firstNames.value = cu.firstNames || cu.nombre || cu.name || '';
+            const apellidoP = document.getElementById('apellidoP'); if (apellidoP) apellidoP.value = cu.apellidoP || '';
+            const apellidoM = document.getElementById('apellidoM'); if (apellidoM) apellidoM.value = cu.apellidoM || '';
+            const username = document.getElementById('username'); if (username) username.value = cu.nombre || cu.name || '';
+            const email = document.getElementById('email'); if (email) email.value = cu.email || '';
+            const fechaNacimiento = document.getElementById('fechaNacimiento'); if (fechaNacimiento) fechaNacimiento.value = cu.fechaNacimiento || '';
+            const paisNacimiento = document.getElementById('paisNacimiento'); if (paisNacimiento) paisNacimiento.value = cu.paisNacimiento || cu.pais || '';
+            const nacionalidad = document.getElementById('nacionalidad'); if (nacionalidad) nacionalidad.value = cu.nacionalidad || '';
+            const genero = document.getElementById('genero'); if (genero) genero.value = cu.genero || '';
+            const role = document.getElementById('role'); if (role) role.value = cu.role || cu.rol || 'user';
+            const bio = document.getElementById('bio'); if (bio) bio.value = cu.bio || '';
+          } catch (err) { /* ignore parse errors */ }
+        }
+      } catch (err) { /* ignore */ }
+    });
+    try{
+      if (typeof BroadcastChannel !== 'undefined'){
+        const bc = new BroadcastChannel('users_channel');
+        bc.addEventListener('message', (ev)=>{
+          if(ev.data && ev.data.type === 'users_updated'){
+            try { const e = new Event('storage'); window.dispatchEvent(e); } catch(e){}
+          }
+        });
+      }
+    }catch(e){}
+    // Logout handling: clear session and redirect to login page
+    function logout() {
+      try {
+        // remove currentUser and session flag
+        localStorage.removeItem('currentUser');
+        try { localStorage.removeItem('sesionIniciada'); } catch(e) {}
+        try { localStorage.setItem('users_updated', Date.now().toString()); } catch(e) {}
+        try{ if(typeof BroadcastChannel!=='undefined'){ const bc=new BroadcastChannel('users_channel'); bc.postMessage({type:'users_updated'}); bc.close(); } }catch(e){}
+      } catch (err) { /* ignore */ }
+      // redirect to login page
+      window.location.href = 'iniciar sesion.html';
+    }
+    const btnLogout = document.getElementById('btn-logout');
+    if (btnLogout) btnLogout.addEventListener('click', function(){ if(confirm('¿Cerrar sesión?')) logout(); });
+
+    // Mostrar publicaciones del usuario en Perfil
+    function renderUserPublications() {
+      try {
+        const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        const postsContainer = document.querySelector('.posts-section');
+        if (!postsContainer) return;
+        // collect all publicacionesForo_*
+        const userEmail = cu && cu.email ? String(cu.email).toLowerCase() : null;
+        const userName = cu && (cu.nombre || cu.name || cu.firstNames) ? String(cu.nombre || cu.name || cu.firstNames) : null;
+        const found = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || !key.startsWith('publicacionesForo_')) continue;
+          let arr = [];
+          try { arr = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { arr = []; }
+          const foroName = key.replace('publicacionesForo_', '');
+          arr.forEach(pub => {
+            try {
+              const authorEmail = pub.authorEmail ? String(pub.authorEmail).toLowerCase() : null;
+              const usuario = pub.usuario ? String(pub.usuario) : null;
+              let isMine = false;
+              if (userEmail && authorEmail && userEmail === authorEmail) isMine = true;
+              // fallback: match display name
+              if (!isMine && userName && usuario) {
+                if (String(usuario).toLowerCase() === String(userName).toLowerCase()) isMine = true;
+              }
+              // also match the legacy 'Tú' marker when currentUser posted from same tab
+              if (!isMine && usuario === 'Tú') isMine = true;
+              if (isMine) {
+                // include key so we can persist updates back to the correct storage
+                found.push(Object.assign({}, pub, { _foro: foroName, _key: key }));
+              }
+            } catch (e) { /* skip malformed pub */ }
+          });
+        }
+        // render
+        postsContainer.innerHTML = '<h2>Mis Publicaciones</h2>';
+        const listDiv = document.createElement('div');
+        listDiv.className = 'user-publications-list';
+        if (found.length === 0) {
+          const empty = document.createElement('p');
+          empty.textContent = 'No has publicado nada aún.';
+          listDiv.appendChild(empty);
+        } else {
+          // sort by id (newest first) if id available
+          found.sort((a,b)=> (b.id||0) - (a.id||0));
+          found.forEach(pub => {
+            const d = document.createElement('div');
+            d.className = 'post';
+            // ensure likes and comments structures
+            pub.likes = pub.likes || 0;
+            pub.comments = Array.isArray(pub.comments) ? pub.comments : [];
+            let inner = `<h3>${pub.usuario || 'Tú'}</h3><p>${pub.contenido || ''}</p>`;
+            inner += `<div class="interactions">Publicado el ${pub.fecha || ''} en: ${pub._foro || ''}</div>`;
+            if (pub.imagen) inner += `<img src="${pub.imagen}" alt="Imagen publicación" style="max-width:220px;display:block;margin:10px 0;border-radius:10px;">`;
+            // like button and count
+            inner += `<div class="post-actions" style="margin-top:8px;"><button class="btn-like" data-pubid="${pub.id}">👍 <span class="like-count">${pub.likes}</span></button></div>`;
+            // comments list and composer
+            inner += `<div class="comments-section" style="margin-top:10px;"><div class="comments-list"></div><div class="comments-composer" style="margin-top:8px;"><textarea class="comment-input" placeholder="Escribe un comentario..." style="width:100%;min-height:48px;padding:8px;border-radius:8px;"></textarea><button class="btn-add-comment" style="margin-top:6px;background:#0f4a00;color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;">Comentar</button></div></div>`;
+            d.innerHTML = inner;
+            listDiv.appendChild(d);
+            // attach listeners after DOM insertion
+            (function(pubCopy, container){
+              const likeBtn = container.querySelector('.btn-like');
+              const likeCountSpan = likeBtn ? likeBtn.querySelector('.like-count') : null;
+              const commentsList = container.querySelector('.comments-list');
+              const commentInput = container.querySelector('.comment-input');
+              const addCommentBtn = container.querySelector('.btn-add-comment');
+              // helper to persist changes to the original storage key
+              function persistUpdate(key, pubId, updater) {
+                try {
+                  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+                  const idx = arr.findIndex(x => (x.id == pubId));
+                  if (idx === -1) return false;
+                  const target = arr[idx];
+                  updater(target);
+                  arr[idx] = target;
+                  localStorage.setItem(key, JSON.stringify(arr));
+                  try{ localStorage.setItem('users_updated', Date.now().toString()); }catch(e){}
+                  try{ if(typeof BroadcastChannel!=='undefined'){ const bc=new BroadcastChannel('users_channel'); bc.postMessage({type:'users_updated'}); bc.close(); } }catch(e){}
+                  return true;
+                } catch (e) { console.warn('persistUpdate error', e); return false; }
+              }
+              // render comments for this publication
+              function renderComments() {
+                commentsList.innerHTML = '';
+                const comments = Array.isArray(pubCopy.comments) ? pubCopy.comments : [];
+                comments.forEach(c => {
+                  const comDiv = document.createElement('div');
+                  comDiv.className = 'comment';
+                  comDiv.style.margin = '6px 0';
+                  comDiv.style.padding = '8px';
+                  comDiv.style.background = '#f3f3f3';
+                  comDiv.style.borderRadius = '8px';
+                  comDiv.innerHTML = `<strong>${c.commenterName || 'Anon'}:</strong> ${c.text} <div style="font-size:0.85em;color:#666;margin-top:6px;">${c.fecha || ''}</div>`;
+                  // show delete if commenterEmail matches currentUser
+                  try {
+                    const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                    if (cu && c.commenterEmail && String(c.commenterEmail).toLowerCase() === String(cu.email||'').toLowerCase()) {
+                      const del = document.createElement('button');
+                      del.textContent = 'Eliminar';
+                      del.style.marginLeft = '8px';
+                      del.style.background = '#b00';
+                      del.style.color = '#fff';
+                      del.style.border = 'none';
+                      del.style.borderRadius = '6px';
+                      del.style.padding = '4px 8px';
+                      del.style.cursor = 'pointer';
+                      del.addEventListener('click', function(){
+                        // remove comment by id
+                        persistUpdate(pubCopy._key, pubCopy.id, function(target){
+                          target.comments = (target.comments || []).filter(x => x.id !== c.id);
+                        });
+                        // update local copy and re-render
+                        pubCopy.comments = (pubCopy.comments || []).filter(x => x.id !== c.id);
+                        renderComments();
+                      });
+                      comDiv.appendChild(del);
+                    }
+                  } catch(e) { /* ignore */ }
+                  commentsList.appendChild(comDiv);
+                });
+              }
+              // like button
+              if (likeBtn) likeBtn.addEventListener('click', function(){
+                // optimistic UI
+                pubCopy.likes = (pubCopy.likes || 0) + 1;
+                if (likeCountSpan) likeCountSpan.textContent = pubCopy.likes;
+                likeBtn.disabled = true;
+                persistUpdate(pubCopy._key, pubCopy.id, function(target){ target.likes = (target.likes || 0) + 1; });
+              });
+              // add comment
+              if (addCommentBtn) addCommentBtn.addEventListener('click', function(){
+                const text = (commentInput && commentInput.value || '').trim();
+                if (!text) return; 
+                try {
+                  const cu = JSON.parse(localStorage.getItem('currentUser') || 'null') || {};
+                  const newComment = { id: Date.now(), text, commenterName: cu.nombre || cu.name || cu.firstNames || 'Tú', commenterEmail: cu.email || null, fecha: new Date().toLocaleString('es-MX') };
+                  const ok = persistUpdate(pubCopy._key, pubCopy.id, function(target){ target.comments = (target.comments||[]); target.comments.push(newComment); });
+                  if (ok) {
+                    pubCopy.comments = pubCopy.comments || [];
+                    pubCopy.comments.push(newComment);
+                    commentInput.value = '';
+                    renderComments();
+                  }
+                } catch(e) { console.warn('add comment error', e); }
+              });
+              // initial comments render
+              renderComments();
+            })(pub, d);
+          });
+        }
+        postsContainer.appendChild(listDiv);
+      } catch (err) {
+        console.warn('Error renderizando publicaciones del usuario', err);
+      }
+    }
+    // refresh when any publicacionesForo_* key changes
+    window.addEventListener('storage', function(e){
+      try { if (e.key && e.key.startsWith('publicacionesForo_')) renderUserPublications(); } catch(e){}
+    });
+    try{ if (typeof BroadcastChannel !== 'undefined'){ const bcPub = new BroadcastChannel('users_channel'); bcPub.addEventListener('message', ev=>{ if(ev.data && ev.data.type==='users_updated') renderUserPublications(); }); } }catch(e){}
+    // initial render
+    renderUserPublications();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foro Sedes</title>
+  <link rel="stylesheet" href="../CSS/foro.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-left">
+      <a href="principal.html"><img src="../RECURSOS/logo.png" alt="Logo de la empresa" class="logo-img" style="height:40px;"></a>
+    </div>
+    <div class="nav-center">
+      <a href="principalforos.html">Foro</a>
+      <input type="text" class="busqueda" placeholder="Buscar...">
+    </div>
+    <div class="nav-right">
+       <a href="perfil.html">Perfil</a>
+    </div>
+  </nav>
+
+  <!-- LOGO PRINCIPAL -->
+  <section class="container logo-principal">
+    <img src="../RECURSOS/logo.png" alt="Logo Mundial 2026" class="logo-main">
+    <h2>¡Bienvenido al Foro de Sedes!</h2>
+    <p>Comparte tus opiniones, fotos y emociones sobre las sedes y estadios del Mundial 2026.</p>
+  </section>
+
+  <!-- PUBLICACIONES INVENTADAS -->
+
+  <section class="container">
+  <!-- NUEVO COMENTARIO -->
+  <div class="comentario-box">
+    <textarea placeholder="Escribe un nuevo comentario..."></textarea>
+    <div class="comentario-actions">
+      <label class="icono-img">📷
+        <input type="file" accept="image/*">
+      </label>
+      <select class="select-categoria">
+        <option value="" disabled selected>Selecciona categoría</option>
+        <option value="Partidos">Partidos</option>
+        <option value="Jugadores">Jugadores</option>
+        <option value="Sedes">Sedes</option>
+        <option value="Momentos Históricos">Momentos Históricos</option>
+        <option value="Entrevistas">Entrevistas</option>
+      </select>
+      <button class="btn-publicar">Publicar</button>
+    </div>
+  </div>
+  <h2>Publicaciones recientes</h2>
+
+  <div class="publicacion">
+    <p><strong>Ana:</strong> México será la tercera vez que organiza un Mundial, contando con estadios icónicos como el Estadio Azteca.</p>
+    <img src="../RECURSOS/4.jpg" alt="Partido México">
+    <div class="publicacion-meta">Publicado el 12/09/2025 18:45 </div>
+    <div class="publicacion-actions">
+      <button class="btn-responder">Responder</button>
+    </div>
+  </div>
+
+  <div class="publicacion">
+    <p><strong>Carlos:</strong> Estados Unidos albergará el torneo por primera vez desde 1994, con estadios modernos en ciudades como Dallas, Miami y Los Ángeles.</p>
+    <img src="../RECURSOS/5.jpg" alt="Messi">
+    <div class="publicacion-meta">Publicado el 13/09/2025 20:10 </div>
+    <div class="publicacion-actions">
+      <button class="btn-responder">Responder</button>
+    </div>
+  </div>
+
+  <div class="publicacion">
+    <p><strong>Laura:</strong> Canadá será sede por primera vez, con estadios en ciudades como Toronto y Vancouver, promoviendo el fútbol en Norteamérica.</p>
+    <img src="../RECURSOS/6.jpg" alt="Canadá">
+    <div class="publicacion-meta">Publicado el 14/09/2025 16:30 </div>
+    <div class="publicacion-actions">
+      <button class="btn-responder">Responder</button>
+    </div>
+  </div>
+
+</section>
+
+<script src="../JS/migrate_publicaciones_sedes.js"></script>
+<script src="../JS/migrate_categorias_sedes.js"></script>
+<script src="../JS/foro-publicar.js"></script>
+<script>
+if (!localStorage.getItem('sesionIniciada')) {
+  window.location.href = 'iniciar sesion.html';
+}
+</script>
+</body>
+</html>
